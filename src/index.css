@@ -1,0 +1,14 @@
+.css-1w6gjq2-MuiContainer-root {
+    margin-left: 00%;
+    min-width: 90%;
+}
+
+.css-baldcc {
+    max-width: "1650px !important",
+}
+* {
+  letter-spacing: 0 !important;
+  font-kerning: none !important;
+  text-rendering: geometricPrecision !important;
+  -webkit-font-smoothing: antialiased !important;
+}

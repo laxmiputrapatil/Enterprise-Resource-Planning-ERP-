@@ -1,0 +1,10 @@
+.css-baldcc {
+    max-width: "1650px !important",
+}
+
+* {
+  letter-spacing: 0 !important;
+  font-kerning: none !important;
+  text-rendering: geometricPrecision !important;
+  -webkit-font-smoothing: antialiased !important;
+}

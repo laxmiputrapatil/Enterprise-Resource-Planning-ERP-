@@ -1,0 +1,28 @@
+@media print {
+    @page {
+        size: A4;
+        margin: 20mm;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        /* ensures colors print as seen */
+        print-color-adjust: exact;
+    }
+
+    .a4-print {
+        width: 210mm;
+        height: 297mm;
+        padding: 20mm;
+        box-sizing: border-box;
+        page-break-after: always;
+        font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    .pagebreak {
+        page-break-after: always;
+    }
+
+}

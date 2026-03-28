@@ -1,0 +1,63 @@
+  <BlankCard>
+                    <CardContent>
+                      <Stack
+                        direction={'row'}
+                        gap={2}
+                        alignItems="center"
+                        justifyContent={'space-between'}
+                      >
+                        {/* <Avatar alt={subject.name} /> */}
+                        <Box>
+                          <Typography variant="h6" textOverflow={'ellipsis'} noWrap>
+                            {subject.name}
+                          </Typography>
+                          <Typography
+                            variant="caption"
+                            noWrap
+                            textOverflow={'ellipsis'}
+                            sx={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 0.5,
+                              whiteSpace: { xs: 'normal', sm: 'nowrap' },
+                            }}
+                          >
+                            <IconMapPin size="14" />
+                            {subject.branchName}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Stack
+                            sx={{
+                              flexDirection: { xs: 'column', md: 'row', lg: 'row' }, // change direction based on breakpoint
+                            }}
+                            spacing={2}
+                          >
+                            {access?.is_edit === '1' && (
+                              <Button
+                                size="small"
+                                startIcon={<Edit />}
+                                color="primary"
+                                onClick={() => handleEditSubject(subject.id)}
+                              >
+                                Edit
+                              </Button>
+                            )}
+                            {access?.is_delete === '1' && (
+                              <Button
+                                startIcon={<Delete />}
+                                color="error"
+                                sx={{ mt: '0 !important' }}
+                                onClick={() => {
+                                  setSelectedRow(subject);
+                                  setDeleteModal(true);
+                                }}
+                              >
+                                Delete
+                              </Button>
+                            )}
+                          </Stack>
+                        </Box>
+                      </Stack>
+                    </CardContent>
+                  </BlankCard>

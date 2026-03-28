@@ -1,0 +1,15 @@
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #receipt-print-container, #receipt-print-container * {
+    visibility: visible;
+    /* transform: scale(0.85); */
+  }
+  #receipt-print-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}

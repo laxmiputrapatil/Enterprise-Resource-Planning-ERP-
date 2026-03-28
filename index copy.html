@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>School Timetable Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="layout-container flex h-full grow flex-col">
+        <!-- Header Section -->
+        <header
+            class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-4 sticky top-0 z-50">
+            <div class="flex items-center gap-4">
+                <div class="bg-primary p-2 rounded-lg text-white">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight tracking-tight">School Timetable</h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Wednesday, Oct 25, 2023</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div
+                    class="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border-2 border-primary">
+                    <img alt="User Avatar" class="w-full h-full object-cover"
+                        data-alt="A professional student profile portrait"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4ZPX8IyKplfK9F1LXmF4p0AQIjxXq7EqcMWrRV6i0D5sfMb65-4NiN3bK_zi27kJVVtEaAtUFhi8xgbdK2cpS3Rph35TLowmrRHUODtd2G7nqH_pCw58AYLTNVgumV1KFoBuKKbUCm2R8Xzy9vTsGmCnZrZ9NTZ3m0bmGqMqHX0OunKmuDrwe-hw7mAllQrMz3IyRNDxloFIDzxKC7vvJb43tXLK6x69PYym4r_n8iMuw4ST_WBB3wYwznG36b1zg25G7Ak2lCPc" />
+                </div>
+            </div>
+        </header>
+        <main class="p-6 lg:px-12 max-w-[1440px] mx-auto w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Main Content Area (Left/Middle) -->
+                <div class="lg:col-span-8 flex flex-col gap-8">
+                    <!-- Current Period Section -->
+                    <section>
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-bold flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">sensors</span>
+                                Live Now
+                            </h2>
+                            <span
+                                class="px-3 py-1 bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 text-xs font-bold rounded-full animate-pulse uppercase tracking-wider">Active</span>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row">
+                            <!-- <div class="w-full md:w-2/5 h-48 md:h-auto relative bg-slate-200 dark:bg-slate-800">
+                                <img class="w-full h-full object-cover" data-alt="Chemistry lab glassware with colorful liquids" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKLUIFWHabz0TjXarBHor-ka7R4PybssEX7Sj5W5hhpCGzepaBDBDK9tKHO_oOi5Zwpa3xlUbzYXyYn0nwAPAI4-ffR7ExUzNfH6K8K-ue6bWB_azB8HrzL0qlJneEKhCIBZnZgc0K38lbswBCPS6S_AfnNTrmdbj8A0UsEnmPVpAVyB-wglnlcR84_GfnLYnogC0cdzyELl_6KEB-qm6zpDGbxJcKTkkkRukzMlmCNygV5P6GVBOe6qnrzG6Kd9nXmgF4bA2lyCI"/>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                                    <span class="text-white text-sm font-medium">Lab Session Available</span>
+                                </div>
+                            </div> -->
+                            <div class="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <p class="text-primary font-semibold text-sm uppercase tracking-wide">III rd
+                                                Period</p>
+                                            <h3 class="text-2xl font-black mt-1">Chemistry</h3>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Section
+                                            </p>
+                                            <p class="font-bold text-slate-800 dark:text-slate-200">NJ-2</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+                                                <span class="material-symbols-outlined">person</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-xs text-slate-500 uppercase font-bold">Teacher</p>
+                                                <p class="text-sm font-semibold">SMT. BHARATI</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+                                                <span class="material-symbols-outlined">school</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-xs text-slate-500 uppercase font-bold">Class</p>
+                                                <p class="text-sm font-semibold">PUC I SCIENCE</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+                                                <span class="material-symbols-outlined">schedule</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-xs text-slate-500 uppercase font-bold">Time</p>
+                                                <p class="text-sm font-semibold">11:00 AM - 12:00 PM</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Next Period Section -->
+                    <section>
+                        <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-slate-400">arrow_forward</span>
+                            Next Up
+                        </h2>
+                        <div
+                            class="bg-primary/5 dark:bg-primary/10 border border-primary/20 rounded-xl p-5 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="size-12 rounded-lg bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/30">
+                                    <span class="material-symbols-outlined">science</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-slate-100">Chemistry (IV th Period)
+                                    </h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm">Double period continuation •
+                                        Starts at 12:15 PM</p>
+                                </div>
+                            </div>
+                            <button class="text-primary font-bold text-sm hover:underline">View Notes</button>
+                        </div>
+                    </section>
+                    <!-- Today's Schedule List -->
+                    <section>
+                        <h2 class="text-lg font-bold mb-4">Remaining Schedule</h2>
+                        <div class="space-y-3">
+                            <div
+                                class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between hover:border-primary/50 transition-all cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 text-center">
+                                        <p class="text-xs font-bold text-slate-400 uppercase tracking-tighter">1:30 PM
+                                        </p>
+                                    </div>
+                                    <div class="h-8 w-[2px] bg-slate-200 dark:bg-slate-800"></div>
+                                    <div>
+                                        <p class="font-bold">Mathematics</p>
+                                        <p class="text-xs text-slate-500">Prof. Ramesh Kumar • Room 302</p>
+                                    </div>
+                                </div>
+                                <span
+                                    class="material-symbols-outlined text-slate-300 group-hover:text-primary">chevron_right</span>
+                            </div>
+                            <div
+                                class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between hover:border-primary/50 transition-all cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 text-center">
+                                        <p class="text-xs font-bold text-slate-400 uppercase tracking-tighter">2:30 PM
+                                        </p>
+                                    </div>
+                                    <div class="h-8 w-[2px] bg-slate-200 dark:bg-slate-800"></div>
+                                    <div>
+                                        <p class="font-bold">Physics Lab</p>
+                                        <p class="text-xs text-slate-500">Dr. Sunita Sharma • Block B</p>
+                                    </div>
+                                </div>
+                                <span
+                                    class="material-symbols-outlined text-slate-300 group-hover:text-primary">chevron_right</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- Sidebar (Daily Overview) -->
+                <div class="lg:col-span-4 flex flex-col gap-8">
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                        <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">analytics</span>
+                            Day Progress
+                        </h2>
+                        <!-- Progress Circle -->
+                        <div class="relative size-40 mx-auto flex items-center justify-center mb-8">
+                            <svg class="size-full transform -rotate-90">
+                                <circle class="text-slate-100 dark:text-slate-800" cx="80" cy="80" fill="transparent"
+                                    r="70" stroke="currentColor" stroke-width="8"></circle>
+                                <circle class="text-primary" cx="80" cy="80" fill="transparent" r="70"
+                                    stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="264"
+                                    stroke-width="8"></circle>
+                            </svg>
+                            <div class="absolute flex flex-col items-center">
+                                <span class="text-3xl font-black">40%</span>
+                                <span class="text-[10px] text-slate-500 uppercase font-bold">Complete</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-500">Completed Periods</span>
+                                <span class="font-bold">2/5</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-primary h-full w-2/5 rounded-full"></div>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <p class="text-xs font-bold text-slate-400 uppercase mb-3">Today's Reminders</p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start gap-3">
+                                        <div
+                                            class="size-5 rounded bg-primary/10 flex items-center justify-center mt-0.5">
+                                            <span
+                                                class="material-symbols-outlined text-[14px] text-primary">priority_high</span>
+                                        </div>
+                                        <p class="text-sm">Submit Chemistry lab report by 4 PM</p>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <div
+                                            class="size-5 rounded bg-amber-500/10 flex items-center justify-center mt-0.5">
+                                            <span
+                                                class="material-symbols-outlined text-[14px] text-amber-500">assignment</span>
+                                        </div>
+                                        <p class="text-sm">Maths homework quiz tomorrow</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-primary to-blue-700 rounded-xl p-6 text-white relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <h3 class="text-lg font-bold mb-2">Academic Support</h3>
+                            <p class="text-blue-100 text-sm mb-6 leading-relaxed">Having trouble with Chemistry? Contact
+                                SMT. BHARATI for extra help.</p>
+                            <button
+                                class="bg-white text-primary font-bold px-4 py-2 rounded-lg text-sm hover:shadow-lg transition-all">Request
+                                Appointment</button>
+                        </div>
+                        <span
+                            class="material-symbols-outlined absolute -bottom-4 -right-4 text-white/10 text-9xl transform -rotate-12 group-hover:scale-110 transition-transform">support_agent</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
